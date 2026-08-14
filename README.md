@@ -4,6 +4,8 @@
 
 > 当前版本默认识别中文（`zh-CN`），适合 Chrome、Edge 等支持 `SpeechRecognition` 或 `webkitSpeechRecognition` 的浏览器。
 
+![录音中的波形状态胶囊](./docs/images/recording-pill.png)
+
 ## 功能
 
 - 在 dsh 输入框右侧增加麦克风按钮。
