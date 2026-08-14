@@ -23,7 +23,7 @@ function cssModulesInline() {
       const { code, exports: cssExports } = transform({
         filename: fileId,
         code: source,
-        cssModules: { pattern: '[hash]_[local]' },
+        cssModules: { pattern: 'dshSpeech_[local]' },
         minify: true,
       })
       const classMap: Record<string, string> = {}
