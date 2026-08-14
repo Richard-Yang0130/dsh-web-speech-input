@@ -27,7 +27,9 @@ function cssModulesInline() {
         minify: true,
       })
       const classMap: Record<string, string> = {}
-      for (const [local, value] of Object.entries(cssExports ?? {})) classMap[local] = value.name
+      const classes = Object.entries(cssExports ?? {})
+        .sort(([left], [right]) => left.localeCompare(right))
+      for (const [local, value] of classes) classMap[local] = value.name
       const tagId = `${PLUGIN_ID}/${basename(fileId)}`
       return [
         `const css = ${JSON.stringify(code.toString())};`,

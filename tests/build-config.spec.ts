@@ -7,5 +7,6 @@ describe('client bundle configuration', () => {
     const config = readFileSync(fileURLToPath(new URL('../tsdown.config.ts', import.meta.url)), 'utf8')
 
     expect(config).toContain("cssModules: { pattern: 'dshSpeech_[local]' }")
+    expect(config).toContain(".sort(([left], [right]) => left.localeCompare(right))")
   })
 })
