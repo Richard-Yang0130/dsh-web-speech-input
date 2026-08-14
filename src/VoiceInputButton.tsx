@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SpeechOptions, SpeechRecognitionController, SpeechState } from './speech-recognition.ts'
+import css from './VoiceInputButton.module.css'
 
 /** Default browser-recognition options for Chinese speech input. */
 export const DEFAULT_SPEECH_OPTIONS: SpeechOptions = {
@@ -55,20 +56,21 @@ export function VoiceInputButton({
   const status = statusText(state)
 
   return (
-    <span>
+    <span className={css.root}>
       <button
         aria-label={label}
         aria-pressed={listening}
+        className={listening ? css.recordingPill : css.idleButton}
         disabled={disabled || unavailable}
         onClick={() => { listening ? controller.stop() : controller.start(options) }}
         title={label}
         type="button"
       >
         {listening
-          ? <><span aria-hidden="true"><i /><i /><i /><i /></span><span>正在听 {formatElapsed(elapsedSeconds)}</span></>
+          ? <><span aria-hidden="true" className={css.waveform}><i className={css.waveBar} /><i className={css.waveBar} /><i className={css.waveBar} /><i className={css.waveBar} /></span><span>正在听 {formatElapsed(elapsedSeconds)}</span></>
           : '🎙'}
       </button>
-      {status === undefined ? null : <span role="status">{status}</span>}
+      {status === undefined ? null : <span className={css.status} role="status">{status}</span>}
     </span>
   )
 }
