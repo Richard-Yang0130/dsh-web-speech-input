@@ -22,12 +22,19 @@ export function VoiceInputButton({
   draft, disabled = false, options = DEFAULT_SPEECH_OPTIONS, setDraft, controller,
 }: VoiceInputButtonProps) {
   const [state, setState] = useState<SpeechState>({ kind: 'idle' })
+  const [listening, setListening] = useState(false)
+  const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const draftRef = useRef(draft)
   draftRef.current = draft
 
   useEffect(() => {
     return controller.subscribe(next => {
       setState(next)
+      if (next.kind === 'listening') setListening(true)
+      if (next.kind === 'idle' || next.kind === 'error' || next.kind === 'unsupported') {
+        setListening(false)
+        setElapsedSeconds(0)
+      }
       if (next.kind !== 'result' || !next.final || next.text === '') return
       const text = `${draftRef.current}${next.text}`
       draftRef.current = text
@@ -37,7 +44,12 @@ export function VoiceInputButton({
 
   useEffect(() => () => { controller.dispose() }, [controller])
 
-  const listening = state.kind === 'listening'
+  useEffect(() => {
+    if (!listening) return
+    const interval = window.setInterval(() => { setElapsedSeconds(seconds => seconds + 1) }, 1_000)
+    return () => { window.clearInterval(interval) }
+  }, [listening])
+
   const unavailable = state.kind === 'unsupported'
   const label = listening ? '停止语音输入' : '开始语音输入'
   const status = statusText(state)
@@ -46,16 +58,26 @@ export function VoiceInputButton({
     <span>
       <button
         aria-label={label}
+        aria-pressed={listening}
         disabled={disabled || unavailable}
         onClick={() => { listening ? controller.stop() : controller.start(options) }}
         title={label}
         type="button"
       >
-        🎙
+        {listening
+          ? <><span aria-hidden="true"><i /><i /><i /><i /></span><span>正在听 {formatElapsed(elapsedSeconds)}</span></>
+          : '🎙'}
       </button>
       {status === undefined ? null : <span role="status">{status}</span>}
     </span>
   )
+}
+
+/** Format the compact recording timer as MM:SS. */
+function formatElapsed(seconds: number): string {
+  const minutes = Math.floor(seconds / 60).toString().padStart(2, '0')
+  const remainder = (seconds % 60).toString().padStart(2, '0')
+  return `${minutes}:${remainder}`
 }
 
 /** Convert a browser recognition state into concise product copy. */
