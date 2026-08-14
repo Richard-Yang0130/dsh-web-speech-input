@@ -1,14 +1,29 @@
-import { useMemo } from 'react'
-import type { Context } from '@deepseek-ai/cordis'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { useMemo, type ComponentType } from 'react'
 import { VoiceInputButton } from './VoiceInputButton.tsx'
 import { createBrowserSpeechRecognition } from './speech-recognition.ts'
 
 /** Services required to register the client contribution. */
 export const inject = ['slots']
 
-type VoiceInputSlotProps = PropsRuntime<'conversation.input.right'>
+interface InputState {
+  draft: string
+  phase: string
+}
+
+interface VoiceInputSlotProps {
+  useInput<T>(selector: (state: InputState) => T): T
+  inputActions: { setDraft(text: string): void }
+}
+
+interface ClientContext {
+  slots: {
+    inject(name: string, register: () => unknown): void
+    register(
+      options: { name: string; id: string; order: number },
+      component: ComponentType<VoiceInputSlotProps>,
+    ): unknown
+  }
+}
 
 /** Mounts the browser microphone control beside dsh's ordinary submit control. */
 function VoiceInputSlot({ useInput, inputActions }: VoiceInputSlotProps) {
@@ -25,7 +40,7 @@ function VoiceInputSlot({ useInput, inputActions }: VoiceInputSlotProps) {
 }
 
 /** Register the optional web speech control after the conversation plugin declares its slot. */
-export function apply(ctx: Context): void {
+export function apply(ctx: ClientContext): void {
   ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
     name: 'conversation.input.right',
     id: 'web-speech-input',

@@ -1,0 +1,3 @@
+- insert:
+    - id: web-speech-input
+      name: '@local/dsh-web-speech-input'
