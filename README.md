@@ -27,7 +27,7 @@
 从 GitHub 安装到 Web profile：
 
 ```sh
-dsh plugin --profile web add github:lsyloveyjw/dsh-web-speech-input
+dsh plugin --profile web add github:Richard-Yang0130/dsh-web-speech-input
 ```
 
 插件包含 `dsh.bundle` 声明，安装后会自动把语音输入行加入 Web profile，无需手工编辑 `cordis.patch.yml`。
@@ -87,7 +87,7 @@ dsh plugin --profile web why @local/dsh-web-speech-input
 从本地 checkout 安装：
 
 ```sh
-git clone https://github.com/lsyloveyjw/dsh-web-speech-input.git
+git clone https://github.com/Richard-Yang0130/dsh-web-speech-input.git
 cd dsh-web-speech-input
 pnpm install
 pnpm check
@@ -122,7 +122,7 @@ An out-of-tree Web client plugin for [DeepSeek Harness](https://github.com/deeps
 Install and start:
 
 ```sh
-dsh plugin --profile web add github:lsyloveyjw/dsh-web-speech-input
+dsh plugin --profile web add github:Richard-Yang0130/dsh-web-speech-input
 dsh web
 ```
 

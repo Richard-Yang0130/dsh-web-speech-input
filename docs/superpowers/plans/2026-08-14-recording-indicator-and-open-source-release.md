@@ -227,7 +227,7 @@ Replace sibling-executable scripts with:
 }
 ```
 
-Add repository URL, homepage, bugs URL, keywords, MIT license, Node/pnpm engines, and the public GitHub owner `lsyloveyjw`. Retain the package name `@local/dsh-web-speech-input` because it is the DSH module-loader identity stamped into the client bundle.
+Add repository URL, homepage, bugs URL, keywords, MIT license, Node/pnpm engines, and the public GitHub owner `Richard-Yang0130`. Retain the package name `@local/dsh-web-speech-input` because it is the DSH module-loader identity stamped into the client bundle.
 
 - [ ] **Step 3: Add repository hygiene and license**
 
@@ -239,7 +239,7 @@ Document in Chinese first, followed by a concise English section:
 
 - What the plugin does and what it does not do.
 - Requirements: current DSH Web, Chrome/Edge or a browser exposing Web Speech, pnpm for profile installation.
-- One-command GitHub installation: `dsh plugin --profile web add github:lsyloveyjw/dsh-web-speech-input`.
+- One-command GitHub installation: `dsh plugin --profile web add github:Richard-Yang0130/dsh-web-speech-input`.
 - Start: `dsh web`, open the printed URL, click the microphone, allow permission, observe the waveform pill, speak, and edit/send the resulting draft.
 - Removal: `dsh plugin --profile web remove @local/dsh-web-speech-input`.
 - Local checkout installation and contributor commands.
@@ -252,7 +252,7 @@ Run:
 
 ```sh
 node -e "const p=require('./package.json'); if(p.dsh.bundle.patch!=='./cordis.patch.yml') process.exit(1)"
-rg -n '安装|使用|隐私|github:lsyloveyjw/dsh-web-speech-input|MIT' README.md LICENSE
+rg -n '安装|使用|隐私|github:Richard-Yang0130/dsh-web-speech-input|MIT' README.md LICENSE
 ```
 
 Expected: manifest command exits 0 and all required guide sections are found.
@@ -332,10 +332,10 @@ Run:
 git status -sb
 git log --oneline --decorate -5
 gh auth status
-gh repo view lsyloveyjw/dsh-web-speech-input --json nameWithOwner,visibility 2>/dev/null || true
+gh repo view Richard-Yang0130/dsh-web-speech-input --json nameWithOwner,visibility 2>/dev/null || true
 ```
 
-Expected: working tree clean, intended commits only, authenticated as `lsyloveyjw`, and either no existing repository or an existing public target owned by that account.
+Expected: working tree clean, intended commits only, authenticated as `Richard-Yang0130`, and either no existing repository or an existing public target owned by that account.
 
 - [ ] **Step 2: Put the verified release on the default branch**
 
@@ -346,7 +346,7 @@ Merge the implementation branch into `main` with a non-interactive fast-forward 
 If the repository does not exist:
 
 ```sh
-gh repo create lsyloveyjw/dsh-web-speech-input --public --source=. --remote=origin --description "Voice input plugin for DeepSeek Harness using the browser Web Speech API"
+gh repo create Richard-Yang0130/dsh-web-speech-input --public --source=. --remote=origin --description "Voice input plugin for DeepSeek Harness using the browser Web Speech API"
 ```
 
 If it already exists and is the intended empty target, add its HTTPS URL as `origin` instead of creating another repository.
@@ -366,7 +366,7 @@ Expected: push succeeds and `origin/main` points to the verified local commit.
 Run:
 
 ```sh
-gh repo view lsyloveyjw/dsh-web-speech-input --json nameWithOwner,url,visibility,defaultBranchRef
+gh repo view Richard-Yang0130/dsh-web-speech-input --json nameWithOwner,url,visibility,defaultBranchRef
 git status -sb
 ```
 

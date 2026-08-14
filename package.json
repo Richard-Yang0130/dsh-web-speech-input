@@ -13,11 +13,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lsyloveyjw/dsh-web-speech-input.git"
+    "url": "git+https://github.com/Richard-Yang0130/dsh-web-speech-input.git"
   },
-  "homepage": "https://github.com/lsyloveyjw/dsh-web-speech-input#readme",
+  "homepage": "https://github.com/Richard-Yang0130/dsh-web-speech-input#readme",
   "bugs": {
-    "url": "https://github.com/lsyloveyjw/dsh-web-speech-input/issues"
+    "url": "https://github.com/Richard-Yang0130/dsh-web-speech-input/issues"
   },
   "type": "module",
   "main": "lib/index.mjs",
