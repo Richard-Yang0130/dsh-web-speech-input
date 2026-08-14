@@ -1,0 +1,8 @@
+node_modules/
+.worktrees/
+.superpowers/
+output/
+coverage/
+.DS_Store
+*.log
+*.tmp
